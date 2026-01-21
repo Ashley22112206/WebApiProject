@@ -1,0 +1,117 @@
+
+@baseUrl = http://localhost:5070
+@token = valid-token
+
+###############################################################
+###  UNAUTHORIZED REQUESTS (should return 401)
+###############################################################
+
+### Get all users (NO TOKEN → should return 401)
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+### Get user by ID (NO TOKEN → should return 401)
+GET {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+###############################################################
+###  AUTHORIZED GET REQUESTS
+###############################################################
+
+### Get all users (AUTHORIZED)
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+### Get user by ID (AUTHORIZED)
+GET {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+### Get NON-EXISTENT user (returns 404)
+GET {{baseUrl}}/api/users/999
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+###############################################################
+###  CREATE USER (POST)
+###############################################################
+
+### Create new user
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Charlie",
+  "email": "charlie@example.com"
+}
+
+
+### Create user with invalid email (should return 400)
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Broken Email",
+  "email": "invalid-email"
+}
+
+
+###############################################################
+###  UPDATE USER (PUT)
+###############################################################
+
+### Update existing user (should return 204 NoContent)
+PUT {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Alice Updated",
+  "email": "alice.updated@example.com"
+}
+
+
+### Update NON-EXISTENT user (404)
+PUT {{baseUrl}}/api/users/999
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Ghost User",
+  "email": "ghost@example.com"
+}
+
+
+### Update with invalid email (400)
+PUT {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test",
+  "email": "bad-email"
+}
+
+
+###############################################################
+###  DELETE USER
+###############################################################
+
+### Delete existing user (204)
+DELETE {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+
+
+### Delete NON-EXISTENT user (404)
+DELETE {{baseUrl}}/api/users/999
+Authorization: Bearer {{token}}
